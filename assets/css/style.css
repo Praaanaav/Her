@@ -1,0 +1,260 @@
+/* =========================================
+   Design tokens
+   ========================================= */
+:root {
+  /* Colour palette */
+  --color-bg-primary: #F3EEE5;
+  --color-bg-secondary: #E5DACA;
+  --color-sage-muted: #A7AA91;
+  --color-sage-deep: #737C70;
+  --color-brown-warm: #725C50;
+  --color-text-primary: #302F2B;
+  --color-text-muted: #6E6B63;
+
+  /* Typography */
+  --font-heading: "Cormorant Garamond", "Georgia", serif;
+  --font-body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-handwritten: "Caveat", "Comic Sans MS", cursive;
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.75rem;
+  --space-lg: 3rem;
+  --space-xl: 5rem;
+
+  /* Borders */
+  --border-thin: 1px solid var(--color-sage-muted);
+  --border-delicate: 1px solid rgba(115, 124, 112, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.7;
+  margin: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Subtle film grain overlay ---- */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 50;
+  mix-blend-mode: overlay;
+}
+
+/* =========================================
+   Scroll progress indicator
+   ========================================= */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--color-sage-muted);
+  transform-origin: left;
+  z-index: 100;
+}
+
+.scroll-progress__fill {
+  height: 100%;
+  width: 0%;
+  background: var(--color-sage-deep);
+  transition: width 0.15s ease-out;
+}
+
+/* =========================================
+   Chapter indicator (01 / 08)
+   ========================================= */
+.chapter-indicator {
+  position: fixed;
+  top: 48px;
+  right: 48px;
+  z-index: 100;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--color-sage-deep);
+}
+
+.chapter-indicator__current {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.chapter-indicator__separator {
+  color: var(--color-sage-muted);
+  font-weight: 400;
+}
+
+.chapter-indicator__total {
+  color: var(--color-sage-muted);
+}
+
+/* =========================================
+   Scroll-snapped chapters container
+   ========================================= */
+.chapters {
+  height: 100svh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+.chapter {
+  height: 100svh;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 48px;
+  position: relative;
+}
+
+/* =========================================
+   Reusable chapter content shell
+   ========================================= */
+.chapter__wrapper {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.chapter__kicker {
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--color-sage-deep);
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.chapter__title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 1.75rem;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+}
+
+.sep {
+  border: none;
+  border-top: var(--border-delicate);
+  margin: var(--space-lg) 0;
+  width: 60%;
+}
+
+.chapter__body {
+  font-size: 18px;
+  line-height: 1.9;
+  color: var(--color-text-primary);
+  max-width: 52ch;
+  margin-bottom: 3rem;
+  opacity: 0.95;
+}
+
+/* Optional handwritten personal annotation */
+.chapter__annotation {
+  font-family: var(--font-handwritten);
+  font-size: 16px;
+  color: var(--color-brown-warm);
+  position: absolute;
+  bottom: 60px;
+  right: 48px;
+  max-width: 200px;
+  line-height: 1.4;
+  font-style: normal;
+  opacity: 0.85;
+}
+
+/* Chapter number badge */
+.chapter__number {
+  position: absolute;
+  top: 48px;
+  left: 48px;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--color-sage-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  z-index: 10;
+}
+
+/* =========================================
+   Mobile / touch adjustments
+   ========================================= */
+@media (max-width: 768px) {
+  .chapter {
+    padding: 40px 24px;
+    justify-content: flex-start;
+    padding-top: 120px;
+  }
+
+  .chapter__title {
+    font-size: 2.2rem;
+  }
+
+  .chapter__body {
+    font-size: 16px;
+    max-width: 100%;
+  }
+
+  .chapter__annotation {
+    position: static;
+    margin-top: 2.5rem;
+    text-align: right;
+    max-width: none;
+  }
+
+  .chapter__number {
+    top: 24px;
+    left: 24px;
+    font-size: 16px;
+  }
+
+  .chapter-indicator {
+    top: 24px;
+    right: 24px;
+    font-size: 11px;
+  }
+
+  .chapter-indicator__current {
+    font-size: 16px;
+  }
+
+  .sep {
+    width: 80%;
+    margin: 2.5rem 0;
+  }
+}
